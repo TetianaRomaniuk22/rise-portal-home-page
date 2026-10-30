@@ -19,29 +19,6 @@ const FACULTY_DISPLAY_NAMES = {
   "science-engineering": "Science & Engineering",
 };
 
-const MY_RISE_ITEMS = [
-  {
-    label: "Portfolio",
-    subtitle: "View your badges & earned points",
-    url: RISE_LINKS.yourPortfolio,
-  },
-  {
-    label: "Points Claim",
-    subtitle: "Log independent activities & hours",
-    url: RISE_LINKS.selfClaimPoints,
-  },
-  {
-    label: "Future Me Plan",
-    subtitle: "Personal development pathway",
-    url: RISE_LINKS.futureMePlan,
-  },
-  {
-    label: "Credit Tracker",
-    subtitle: "300pt co-curricular transcript credit",
-    url: RISE_LINKS.coCurricularCredit,
-  },
-];
-
 export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
@@ -273,61 +250,6 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
             )}
           </div>
 
-          {/* 3. My RISE Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setOpenDropdown("my-rise")}
-            onMouseLeave={() => setOpenDropdown(null)}
-          >
-            <a
-              href="#platform"
-              onClick={() => setOpenDropdown(null)}
-              aria-expanded={openDropdown === "my-rise"}
-              className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-1.5 ${
-                activeSection === "platform"
-                  ? "bg-sky-50 text-[#0B1E36]"
-                  : "text-[#1A1C1E] hover:bg-slate-100 hover:text-[#0B1E36]"
-              }`}
-            >
-              <span>My RISE</span>
-              <ChevronDown className="w-4 h-4 text-slate-500" aria-hidden="true" />
-            </a>
-
-            {openDropdown === "my-rise" && (
-              <div className="absolute left-0 top-full pt-1.5 w-72 z-50">
-                <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-xl p-2.5 space-y-0.5">
-                  {MY_RISE_ITEMS.map((item) => (
-                    <a
-                      key={item.label}
-                      href={item.url}
-                      onClick={() => {
-                        onNavigateExternal(item.label, item.url);
-                        closeMenus();
-                      }}
-                      className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-50 group"
-                    >
-                      <div>
-                        <span className="block text-sm font-semibold text-[#1A1C1E] group-hover:text-[#0B1E36]">
-                          {item.label}
-                        </span>
-                        <span className="block text-xs text-slate-500">{item.subtitle}</span>
-                      </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B1E36] shrink-0" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-            {/* About */}
-            <a
-              href={RISE_LINKS.aboutRise}
-              onClick={() => onNavigateExternal("About", RISE_LINKS.aboutRise)}
-              className="px-3 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-100 hover:text-[#0B1E36] transition-colors"
-            >
-              About
-            </a>
           </div>
         </div>
 
@@ -470,38 +392,6 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
             </div>
           </div>
 
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 px-1 mb-2">
-              My RISE & About
-            </p>
-            <div className="grid grid-cols-2 gap-1.5">
-              {MY_RISE_ITEMS.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.url}
-                  onClick={() => {
-                    onNavigateExternal(item.label, item.url);
-                    closeMenus();
-                  }}
-                  className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 text-sm font-semibold text-[#1A1C1E]"
-                >
-                  <span>{item.label}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
-                </a>
-              ))}
-              <a
-                href={RISE_LINKS.aboutRise}
-                onClick={() => {
-                  onNavigateExternal("About", RISE_LINKS.aboutRise);
-                  closeMenus();
-                }}
-                className="col-span-2 flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 text-sm font-semibold text-[#1A1C1E]"
-              >
-                <span>About RISE</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
-              </a>
-            </div>
-          </div>
         </div>
       )}
     </header>
