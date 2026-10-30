@@ -303,7 +303,7 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex items-center justify-center h-10 w-[104px] rounded-xl border border-[#E5E7EB] bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors"
+            className="inline-flex items-center justify-start px-3.5 h-10 w-[104px] rounded-xl border border-[#E5E7EB] bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors"
             aria-label="Open search palette"
             title="Search"
           >
