@@ -3,8 +3,6 @@ import {
   ArrowUpRight,
   Award,
   CheckCircle2,
-  FileCheck2,
-  Briefcase,
 } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { RISE_LINKS, SIX_THEMES } from "@/data/riseData";
@@ -95,29 +93,7 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
               </li>
             </ul>
 
-            {/* Returning Student Fast-Track Bar */}
-            <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-              <span className="font-bold text-slate-700 uppercase tracking-wider text-xs">
-                Returning Student Shortcuts:
-              </span>
-              <a
-                href={RISE_LINKS.selfClaimPoints}
-                onClick={() => onNavigateExternal("Self-Claim Points", RISE_LINKS.selfClaimPoints)}
-                className="inline-flex items-center gap-1.5 font-bold text-[#003B5C] hover:underline"
-              >
-                <FileCheck2 className="w-4 h-4 text-[#00A3E0]" aria-hidden="true" />
-                Self-Claim Independent Points
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href={RISE_LINKS.yourPortfolio}
-                onClick={() => onNavigateExternal("Your Portfolio", RISE_LINKS.yourPortfolio)}
-                className="inline-flex items-center gap-1.5 font-bold text-[#003B5C] hover:underline"
-              >
-                <Briefcase className="w-4 h-4 text-[#00A3E0]" aria-hidden="true" />
-                View Your Portfolio
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+            <div className="pt-4 border-t border-slate-200 flex items-center text-sm">
               <a
                 href="#how-it-works"
                 className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-[#1A1C1E] hover:underline"
