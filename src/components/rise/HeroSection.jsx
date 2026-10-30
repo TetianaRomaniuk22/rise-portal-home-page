@@ -28,7 +28,7 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start lg:items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column (7 cols): Immediate Value Proposition */}
           <div className="lg:col-span-7 space-y-5">
             <h1
