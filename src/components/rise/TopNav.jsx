@@ -303,14 +303,11 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-[#E5E7EB] bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors"
-            aria-label="Open search palette (Command K)"
-            title="Search (⌘K)"
+            className="inline-flex items-center justify-center p-2.5 rounded-xl border border-[#E5E7EB] bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors"
+            aria-label="Open search palette"
+            title="Search"
           >
             <Search className="w-4 h-4 text-[#00A3E0]" aria-hidden="true" />
-            <kbd className="text-[11px] font-mono font-semibold bg-white px-1.5 py-0.5 rounded border border-[#E5E7EB] text-slate-600">
-              ⌘K
-            </kbd>
           </button>
 
           <a
