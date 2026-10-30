@@ -6,9 +6,6 @@ import {
   ArrowUpRight,
   ChevronDown,
   LogIn,
-  FileCheck2,
-  Briefcase,
-  Award,
   GraduationCap,
 } from "lucide-react";
 import { RISE_LINKS, SIX_THEMES, FACULTIES } from "@/data/riseData";
@@ -56,47 +53,6 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E5E7EB] shadow-2xs">
       <EStripeBar />
-
-      {/* Top Dark Blue Utility Bar */}
-      <div className="bg-[#0B1E36] text-white text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00A3E0]" aria-hidden="true" />
-            <span className="text-slate-300 font-medium tracking-wide">
-              Manchester Metropolitan University · RISE
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4 sm:gap-5">
-            <a
-              href={RISE_LINKS.selfClaimPoints}
-              onClick={() => onNavigateExternal("Claim Points", RISE_LINKS.selfClaimPoints)}
-              className="hover:underline font-semibold inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors"
-            >
-              <FileCheck2 className="w-3.5 h-3.5 text-[#00A3E0]" aria-hidden="true" />
-              <span>Claim Points</span>
-            </a>
-
-            <a
-              href={RISE_LINKS.yourPortfolio}
-              onClick={() => onNavigateExternal("My Portfolio", RISE_LINKS.yourPortfolio)}
-              className="hover:underline font-semibold inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors"
-            >
-              <Briefcase className="w-3.5 h-3.5 text-[#00A3E0]" aria-hidden="true" />
-              <span>My Portfolio</span>
-            </a>
-
-            <a
-              href="#how-it-works"
-              title="See how Rise points and badges work"
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-semibold text-sky-200 hover:text-white transition-colors"
-            >
-              <Award className="w-3 h-3 text-[#00A3E0]" aria-hidden="true" />
-              <span>Points Balance: 0 pts</span>
-            </a>
-          </div>
-        </div>
-      </div>
 
       {/* Main White Navbar */}
       <nav
