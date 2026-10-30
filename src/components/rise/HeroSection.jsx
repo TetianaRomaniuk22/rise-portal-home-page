@@ -92,7 +92,7 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
                 onClick={() => onSelectDiscoveryTab?.("course")}
                 className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white hover:bg-slate-50 text-[#1A1C1E] border-2 border-[#E5E7EB] hover:border-[#0B1E36] font-bold text-base sm:text-lg transition-colors"
               >
-                <span>Explore Courses ↓</span>
+                <span>Explore Courses →</span>
               </a>
             </div>
 
