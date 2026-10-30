@@ -36,7 +36,7 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
               className="font-heading font-extrabold text-[#1A1C1E] tracking-tight text-4xl sm:text-5xl lg:text-[4.25rem] leading-[1.08] lg:-mt-3"
             >
               Beyond Your Degree.{" "}
-              <span className="text-[#003B5C] underline decoration-[#00A3E0] decoration-4 underline-offset-8">
+              <span className="text-[#003B5C]">
                 Earn Points,
               </span>{" "}
               Collect Badges.
