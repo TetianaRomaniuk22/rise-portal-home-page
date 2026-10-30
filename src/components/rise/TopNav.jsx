@@ -6,11 +6,20 @@ import {
   ArrowUpRight,
   ChevronDown,
   LogIn,
-  GraduationCap,
   Compass,
   FileBadge,
   Briefcase,
   HeartHandshake,
+  Users,
+  Cpu,
+  Lightbulb,
+  Globe,
+  Sparkles,
+  Leaf,
+  Palette,
+  Scale,
+  HeartPulse,
+  FlaskConical,
 } from "lucide-react";
 import { RISE_LINKS, SIX_THEMES, FACULTIES } from "@/data/riseData";
 import { RiseWordmark, EStripeBar } from "./RiseWordmark";
@@ -41,6 +50,56 @@ const OPPORTUNITIES_MENU = [
     Icon: Compass,
   },
 ];
+
+const THEME_MENU_META = {
+  community: {
+    subtitle: "Civic projects & social impact",
+    Icon: Users,
+  },
+  digital: {
+    subtitle: "Tech fluency, coding & AI skills",
+    Icon: Cpu,
+  },
+  enterprise: {
+    subtitle: "Leadership, innovation & startups",
+    Icon: Lightbulb,
+  },
+  internationalisation: {
+    subtitle: "Languages & global perspectives",
+    Icon: Globe,
+  },
+  "self-effectiveness": {
+    subtitle: "Resilience, reflection & growth",
+    Icon: Sparkles,
+  },
+  sustainability: {
+    subtitle: "Climate action & green leadership",
+    Icon: Leaf,
+  },
+};
+
+const FACULTY_MENU_META = {
+  "arts-humanities": {
+    label: "Arts & Humanities",
+    subtitle: "Creative briefs, culture & workshops",
+    Icon: Palette,
+  },
+  "business-law": {
+    label: "Business & Law",
+    subtitle: "Commercial clinics & leadership talks",
+    Icon: Scale,
+  },
+  "health-education": {
+    label: "Health & Education",
+    subtitle: "Wellbeing & educator placements",
+    Icon: HeartPulse,
+  },
+  "science-engineering": {
+    label: "Science & Engineering",
+    subtitle: "STEM hackathons & lab sessions",
+    Icon: FlaskConical,
+  },
+};
 
 const FACULTY_DISPLAY_NAMES = {
   "arts-humanities": "Arts & Humanities",
@@ -170,39 +229,39 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
             </a>
 
             {openDropdown === "themes" && (
-              <div className="absolute left-0 top-full pt-1.5 w-76 z-50">
-                <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-xl p-2.5 grid grid-cols-1 gap-0.5">
-                  <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
-                    <span>6 RISE Themes</span>
-                    <a
-                      href="#themes"
-                      onClick={closeMenus}
-                      className="text-[#0284C7] hover:underline normal-case font-semibold"
-                    >
-                      View all
-                    </a>
-                  </div>
-                  {SIX_THEMES.map((theme) => (
-                    <a
-                      key={theme.id}
-                      href={theme.courseUrl}
-                      onClick={() => {
-                        onNavigateExternal(theme.title, theme.courseUrl);
-                        closeMenus();
-                      }}
-                      className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-50 group"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span
-                          className="w-2.5 h-2.5 rounded-full shrink-0"
-                          style={{ backgroundColor: theme.colorHex }}
+              <div className="absolute left-0 top-full pt-2 w-80 z-50">
+                <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-xl p-2.5 space-y-1">
+                  {SIX_THEMES.map((theme) => {
+                    const meta = THEME_MENU_META[theme.id] || {
+                      subtitle: "Explore activities & earn badges",
+                      Icon: Compass,
+                    };
+                    const ThemeIcon = meta.Icon;
+                    return (
+                      <a
+                        key={theme.id}
+                        href={theme.courseUrl}
+                        onClick={() => {
+                          onNavigateExternal(theme.title, theme.courseUrl);
+                          closeMenus();
+                        }}
+                        className="flex items-center gap-3.5 px-3.5 py-3 rounded-xl hover:bg-[#ECF5FF] transition-colors group"
+                      >
+                        <ThemeIcon
+                          className="w-6 h-6 text-slate-500 group-hover:text-slate-600 shrink-0 stroke-[1.75]"
                           aria-hidden="true"
                         />
-                        <span>{theme.title}</span>
-                      </span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B1E36]" />
-                    </a>
-                  ))}
+                        <div>
+                          <span className="block text-[15px] font-bold text-[#1A1C1E] leading-snug">
+                            {theme.title}
+                          </span>
+                          <span className="block text-[13px] text-slate-600 leading-snug mt-0.5">
+                            {meta.subtitle}
+                          </span>
+                        </div>
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -218,7 +277,7 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
               href="#faculties"
               onClick={() => setOpenDropdown(null)}
               aria-expanded={openDropdown === "faculties"}
-              className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-1.5 ${
+              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-1.5 ${
                 activeSection === "faculties"
                   ? "bg-sky-50 text-[#0B1E36]"
                   : "text-[#1A1C1E] hover:bg-slate-100 hover:text-[#0B1E36]"
@@ -229,38 +288,37 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
             </a>
 
             {openDropdown === "faculties" && (
-              <div className="absolute left-0 top-full pt-1.5 w-72 z-50">
-                <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-xl p-2.5 space-y-0.5">
-                  <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
-                    <span>MMU Faculties</span>
-                    <a
-                      href="#faculties"
-                      onClick={closeMenus}
-                      className="text-[#0284C7] hover:underline normal-case font-semibold"
-                    >
-                      Pathways
-                    </a>
-                  </div>
+              <div className="absolute left-0 top-full pt-2 w-80 z-50">
+                <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-xl p-2.5 space-y-1">
                   {FACULTIES.map((faculty) => {
-                    const displayLabel = FACULTY_DISPLAY_NAMES[faculty.id] || faculty.name;
+                    const meta = FACULTY_MENU_META[faculty.id] || {
+                      label: faculty.name,
+                      subtitle: "Faculty events & resources",
+                      Icon: Compass,
+                    };
+                    const FacultyIcon = meta.Icon;
                     return (
                       <a
                         key={faculty.id}
                         href={faculty.tagUrl}
                         onClick={() => {
-                          onNavigateExternal(displayLabel, faculty.tagUrl);
+                          onNavigateExternal(meta.label, faculty.tagUrl);
                           closeMenus();
                         }}
-                        className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-50 group"
+                        className="flex items-center gap-3.5 px-3.5 py-3 rounded-xl hover:bg-[#ECF5FF] transition-colors group"
                       >
-                        <span className="flex items-center gap-2.5">
-                          <GraduationCap
-                            className="w-4 h-4 text-[#00A3E0] shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{displayLabel}</span>
-                        </span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B1E36]" />
+                        <FacultyIcon
+                          className="w-6 h-6 text-slate-500 group-hover:text-slate-600 shrink-0 stroke-[1.75]"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <span className="block text-[15px] font-bold text-[#1A1C1E] leading-snug">
+                            {meta.label}
+                          </span>
+                          <span className="block text-[13px] text-slate-600 leading-snug mt-0.5">
+                            {meta.subtitle}
+                          </span>
+                        </div>
                       </a>
                     );
                   })}
