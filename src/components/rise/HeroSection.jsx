@@ -1,13 +1,10 @@
 import React from "react";
 import {
-  ArrowRight,
   ArrowUpRight,
   Award,
-  Calendar,
   CheckCircle2,
   FileCheck2,
   Briefcase,
-  Sparkles,
 } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { RISE_LINKS, SIX_THEMES } from "@/data/riseData";
@@ -17,7 +14,7 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-white to-white pt-10 pb-20 lg:pt-16 lg:pb-28 border-b border-slate-200"
+      className="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-white to-white pt-4 pb-16 lg:pt-6 lg:pb-24 border-b border-slate-200"
     >
       {/* Subtle architectural grid background */}
       <div
@@ -31,14 +28,9 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start lg:items-center">
           {/* Left Column (7 cols): Immediate Value Proposition */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-[#003B5C] text-xs sm:text-sm font-bold tracking-wide uppercase">
-              <Sparkles className="w-4 h-4 text-[#00A3E0]" aria-hidden="true" />
-              <span>Manchester Met’s Co-Curricular Offer</span>
-            </div>
-
+          <div className="lg:col-span-7 space-y-5">
             <h1
               id="hero-heading"
               className="font-heading font-extrabold text-[#1A1C1E] tracking-tight text-4xl sm:text-5xl lg:text-[4.25rem] leading-[1.08]"
