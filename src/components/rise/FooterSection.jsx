@@ -7,7 +7,7 @@ export default function FooterSection({ onNavigateExternal }) {
   return (
     <footer className="bg-[#1A1C1E] text-slate-300">
       <EStripeBar />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5 py-16 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Col 1: Brand & Purpose */}
           <div className="lg:col-span-2 space-y-4">

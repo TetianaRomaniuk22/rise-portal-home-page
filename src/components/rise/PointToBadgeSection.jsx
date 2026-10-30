@@ -52,7 +52,7 @@ export default function PointToBadgeSection({ onNavigateExternal }) {
       aria-labelledby="how-it-works-heading"
       className="py-20 lg:py-28 bg-white border-b border-slate-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5 space-y-16">
         {/* Section Header */}
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#003B5C]">

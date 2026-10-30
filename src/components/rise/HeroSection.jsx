@@ -25,10 +25,10 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
         aria-hidden="true"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div className="relative max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 xl:gap-20 items-start">
           {/* Left Column (7 cols): Immediate Value Proposition */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-6">
             <h1
               id="hero-heading"
               className="font-heading font-extrabold text-[#1A1C1E] tracking-tight text-4xl sm:text-5xl lg:text-[4.25rem] leading-[1.08] lg:-mt-3"

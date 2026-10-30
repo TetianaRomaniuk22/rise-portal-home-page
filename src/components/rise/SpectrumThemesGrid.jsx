@@ -30,7 +30,7 @@ export default function SpectrumThemesGrid({ onNavigateExternal }) {
       aria-labelledby="themes-heading"
       className="py-20 lg:py-28 bg-[#F8FAFC] border-b border-slate-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5 space-y-12">
         {/* Header + Filter Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-3">
