@@ -130,15 +130,15 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
         <div className="flex items-center gap-6 xl:gap-8">
           <a
             href="#top"
-            className="flex items-center gap-3 rounded-lg py-1 pr-2 shrink-0"
+            className="flex items-center gap-3.5 rounded-lg py-1 pr-2 shrink-0"
             aria-label="RISE at Manchester Metropolitan University — Back to top"
           >
             <img
               src={RISE_LINKS.mmuLogo}
               alt="Manchester Metropolitan University"
-              className="h-9 w-auto object-contain hidden sm:block"
+              className="h-12 lg:h-[52px] w-auto object-contain hidden sm:block"
             />
-            <RiseWordmark size="md" showUniversity={false} />
+            <RiseWordmark size="lg" showUniversity={false} />
           </a>
 
           {/* Desktop Navigation Links aligned to the left */}
