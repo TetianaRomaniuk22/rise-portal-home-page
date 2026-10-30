@@ -54,8 +54,27 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
               .
             </p>
 
+            {/* Primary & Secondary Action-Oriented CTAs */}
+            <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-3.5">
+              <a
+                href="#discovery"
+                onClick={() => onSelectDiscoveryTab?.("event")}
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#0B1E36] hover:bg-[#003B5C] text-white font-bold text-base sm:text-lg shadow-md hover:shadow-lg transition-all"
+              >
+                <span>Upcoming Events →</span>
+              </a>
+
+              <a
+                href="#discovery"
+                onClick={() => onSelectDiscoveryTab?.("course")}
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white hover:bg-slate-50 text-[#1A1C1E] border-2 border-[#E5E7EB] hover:border-[#0B1E36] font-bold text-base sm:text-lg transition-colors"
+              >
+                <span>Explore Courses →</span>
+              </a>
+            </div>
+
             {/* Three fast facts for first-time cognitive clarity */}
-            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1" aria-label="Key benefits of RISE">
+            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2" aria-label="Key benefits of RISE">
               <li className="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
                 <CheckCircle2 className="w-5 h-5 text-[#0284C7] shrink-0" aria-hidden="true" />
                 <span className="text-sm font-semibold text-[#1A1C1E]">
@@ -75,25 +94,6 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
                 </span>
               </li>
             </ul>
-
-            {/* Primary & Secondary Action-Oriented CTAs */}
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3.5">
-              <a
-                href="#discovery"
-                onClick={() => onSelectDiscoveryTab?.("event")}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#0B1E36] hover:bg-[#003B5C] text-white font-bold text-base sm:text-lg shadow-md hover:shadow-lg transition-all"
-              >
-                <span>Upcoming Events →</span>
-              </a>
-
-              <a
-                href="#discovery"
-                onClick={() => onSelectDiscoveryTab?.("course")}
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white hover:bg-slate-50 text-[#1A1C1E] border-2 border-[#E5E7EB] hover:border-[#0B1E36] font-bold text-base sm:text-lg transition-colors"
-              >
-                <span>Explore Courses →</span>
-              </a>
-            </div>
 
             {/* Returning Student Fast-Track Bar */}
             <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
