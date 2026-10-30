@@ -181,38 +181,38 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
 
                 {/* Milestone progress visual */}
                 <div className="grid grid-cols-3 gap-2.5 pt-1">
-                  <div className="p-3 rounded-xl bg-[#F9EBE0] border border-[#C87D55]">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#7C3F19] block">
+                  <div className="p-3 rounded-xl bg-gradient-to-br from-[#F7E3D0] via-[#EED0B5] to-[#E3BA96] border-2 border-[#B86B35] shadow-2xs">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#6E3611] block">
                       Bronze Tier
                     </span>
-                    <span className="text-2xl font-heading font-extrabold text-[#4A2511]">
+                    <span className="text-2xl font-heading font-extrabold text-[#3E1D07]">
                       75 <span className="text-xs font-semibold">pts</span>
                     </span>
-                    <span className="block text-[11px] text-[#6B3410] mt-1 leading-tight">
+                    <span className="block text-[11px] text-[#5A2B0C] mt-1 leading-tight font-medium">
                       Any theme activity or self-study
                     </span>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-100 border border-slate-300">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-700 block">
+                  <div className="p-3 rounded-xl bg-gradient-to-br from-[#F1F5F9] via-[#E2E8F0] to-[#CBD5E1] border-2 border-[#8E9AAF] shadow-2xs">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#334155] block">
                       Silver Tier
                     </span>
-                    <span className="text-2xl font-heading font-extrabold text-slate-900">
+                    <span className="text-2xl font-heading font-extrabold text-[#0F172A]">
                       150 <span className="text-xs font-semibold">pts</span>
                     </span>
-                    <span className="block text-[11px] text-slate-700 mt-1 leading-tight">
+                    <span className="block text-[11px] text-[#334155] mt-1 leading-tight font-medium">
                       Includes 50 interactive pts
                     </span>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-yellow-50 border-2 border-yellow-400">
-                    <span className="text-xs font-bold uppercase tracking-wider text-yellow-900 block">
+                  <div className="p-3 rounded-xl bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#FCD34D] border-2 border-[#D97706] shadow-2xs">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#78350F] block">
                       Gold + Credit
                     </span>
-                    <span className="text-2xl font-heading font-extrabold text-slate-950">
+                    <span className="text-2xl font-heading font-extrabold text-[#451A03]">
                       300 <span className="text-xs font-semibold">pts</span>
                     </span>
-                    <span className="block text-[11px] text-slate-800 mt-1 leading-tight">
+                    <span className="block text-[11px] text-[#78350F] mt-1 leading-tight font-medium">
                       Includes 100 applied pts
                     </span>
                   </div>
