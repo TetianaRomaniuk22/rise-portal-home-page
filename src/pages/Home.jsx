@@ -12,6 +12,7 @@ import CommandSearchModal from "@/components/rise/CommandSearchModal";
 export default function Home() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("top");
+  const [discoveryTab, setDiscoveryTab] = useState("all");
   const [feedbackToast, setFeedbackToast] = useState(null);
 
   useEffect(() => {
@@ -80,8 +81,15 @@ export default function Home() {
       />
 
       <main id="maincontent" className="flex-1">
-        <HeroSection onNavigateExternal={handleNavigateExternal} />
-        <DiscoverySection onNavigateExternal={handleNavigateExternal} />
+        <HeroSection
+          onNavigateExternal={handleNavigateExternal}
+          onSelectDiscoveryTab={setDiscoveryTab}
+        />
+        <DiscoverySection
+          onNavigateExternal={handleNavigateExternal}
+          activeTab={discoveryTab}
+          onTabChange={setDiscoveryTab}
+        />
         <PointToBadgeSection onNavigateExternal={handleNavigateExternal} />
         <SpectrumThemesGrid onNavigateExternal={handleNavigateExternal} />
         <FacultyPathwaysSection onNavigateExternal={handleNavigateExternal} />

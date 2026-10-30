@@ -128,8 +128,14 @@ const TABS = [
   { id: "event", label: "Upcoming Events" },
 ];
 
-export default function DiscoverySection({ onNavigateExternal }) {
-  const [activeTab, setActiveTab] = useState("all");
+export default function DiscoverySection({
+  onNavigateExternal,
+  activeTab: controlledTab,
+  onTabChange,
+}) {
+  const [internalTab, setInternalTab] = useState("all");
+  const activeTab = controlledTab ?? internalTab;
+  const setActiveTab = onTabChange ?? setInternalTab;
 
   const visibleItems =
     activeTab === "all"
