@@ -7,8 +7,9 @@ import {
   ChevronDown,
   LogIn,
   GraduationCap,
+  Compass,
 } from "lucide-react";
-import { RISE_LINKS, SIX_THEMES, FACULTIES } from "@/data/riseData";
+import { RISE_LINKS, SIX_THEMES, FACULTIES, WAYS_TO_ENGAGE } from "@/data/riseData";
 import { RiseWordmark, EStripeBar } from "./RiseWordmark";
 
 const FACULTY_DISPLAY_NAMES = {
@@ -59,11 +60,11 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
         aria-label="Primary RISE Navigation"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4"
       >
-        {/* Far Left: MMU Logo + RISE Logo */}
-        <div className="flex items-center gap-4">
+        {/* Left: MMU Logo + RISE Logo + Navigation Links */}
+        <div className="flex items-center gap-6 xl:gap-8">
           <a
             href="#top"
-            className="flex items-center gap-3 rounded-lg py-1 pr-2"
+            className="flex items-center gap-3 rounded-lg py-1 pr-2 shrink-0"
             aria-label="RISE at Manchester Metropolitan University — Back to top"
           >
             <img
@@ -73,11 +74,86 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
             />
             <RiseWordmark size="md" showUniversity={false} />
           </a>
-        </div>
 
-        {/* Desktop Refactored Navigation Links */}
-        <div className="hidden lg:flex items-center gap-1.5 xl:gap-2">
-          {/* 1. Themes & Badges Dropdown */}
+          {/* Desktop Navigation Links aligned to the left */}
+          <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+            {/* Home */}
+            <a
+              href="#top"
+              onClick={closeMenus}
+              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                activeSection === "top"
+                  ? "bg-sky-50 text-[#0B1E36]"
+                  : "text-[#1A1C1E] hover:bg-slate-100 hover:text-[#0B1E36]"
+              }`}
+            >
+              Home
+            </a>
+
+            {/* Opportunities Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenDropdown("opportunities")}
+              onMouseLeave={() => setOpenDropdown(null)}
+            >
+              <a
+                href="#discovery"
+                onClick={() => setOpenDropdown(null)}
+                aria-expanded={openDropdown === "opportunities"}
+                className={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-1.5 ${
+                  activeSection === "discovery"
+                    ? "bg-sky-50 text-[#0B1E36]"
+                    : "text-[#1A1C1E] hover:bg-slate-100 hover:text-[#0B1E36]"
+                }`}
+              >
+                <span>Opportunities</span>
+                <ChevronDown className="w-4 h-4 text-slate-500" aria-hidden="true" />
+              </a>
+
+              {openDropdown === "opportunities" && (
+                <div className="absolute left-0 top-full pt-1.5 w-76 z-50">
+                  <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-xl p-2.5 space-y-0.5">
+                    <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
+                      <span>Ways to Engage</span>
+                      <a
+                        href="#discovery"
+                        onClick={closeMenus}
+                        className="text-[#0284C7] hover:underline normal-case font-semibold"
+                      >
+                        Browse all
+                      </a>
+                    </div>
+                    {WAYS_TO_ENGAGE.map((item) => (
+                      <a
+                        key={item.title}
+                        href={item.url}
+                        onClick={() => {
+                          onNavigateExternal(item.title, item.url);
+                          closeMenus();
+                        }}
+                        className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-50 group"
+                      >
+                        <div className="flex items-start gap-2.5">
+                          <Compass
+                            className="w-4 h-4 text-[#00A3E0] shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <span className="block text-sm font-semibold text-[#1A1C1E] group-hover:text-[#0B1E36]">
+                              {item.title}
+                            </span>
+                            <span className="block text-xs text-slate-500">{item.subtitle}</span>
+                          </div>
+                        </div>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B1E36] shrink-0" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Themes & Badges Dropdown */}
           <div
             className="relative"
             onMouseEnter={() => setOpenDropdown("themes")}
@@ -244,14 +320,15 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
             )}
           </div>
 
-          {/* 4. About */}
-          <a
-            href={RISE_LINKS.aboutRise}
-            onClick={() => onNavigateExternal("About", RISE_LINKS.aboutRise)}
-            className="px-3.5 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-100 hover:text-[#0B1E36] transition-colors"
-          >
-            About
-          </a>
+            {/* About */}
+            <a
+              href={RISE_LINKS.aboutRise}
+              onClick={() => onNavigateExternal("About", RISE_LINKS.aboutRise)}
+              className="px-3 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-100 hover:text-[#0B1E36] transition-colors"
+            >
+              About
+            </a>
+          </div>
         </div>
 
         {/* Right Actions: Minimalist Search Icon + ⌘K Badge ONLY, plus Log In CTA */}
@@ -295,6 +372,28 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
           id="mobile-navigation-drawer"
           className="lg:hidden border-t border-[#E5E7EB] bg-white px-4 pt-4 pb-6 space-y-5 max-h-[82vh] overflow-y-auto shadow-xl"
         >
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 px-1 mb-2">
+              Opportunities
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              {WAYS_TO_ENGAGE.map((item) => (
+                <a
+                  key={item.title}
+                  href={item.url}
+                  onClick={() => {
+                    onNavigateExternal(item.title, item.url);
+                    closeMenus();
+                  }}
+                  className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 text-sm font-semibold text-[#1A1C1E]"
+                >
+                  <span className="truncate">{item.title}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                </a>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-2 gap-2.5">
             <a
               href={RISE_LINKS.selfClaimPoints}
