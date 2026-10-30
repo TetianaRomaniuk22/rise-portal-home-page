@@ -8,9 +8,39 @@ import {
   LogIn,
   GraduationCap,
   Compass,
+  FileBadge,
+  Briefcase,
+  HeartHandshake,
 } from "lucide-react";
-import { RISE_LINKS, SIX_THEMES, FACULTIES, WAYS_TO_ENGAGE } from "@/data/riseData";
+import { RISE_LINKS, SIX_THEMES, FACULTIES } from "@/data/riseData";
 import { RiseWordmark, EStripeBar } from "./RiseWordmark";
+
+const OPPORTUNITIES_MENU = [
+  {
+    title: "Courses & Certifications",
+    subtitle: "Learn new skills & get certified",
+    url: RISE_LINKS.coursesAndCertifications,
+    Icon: FileBadge,
+  },
+  {
+    title: "Internships & Placements",
+    subtitle: "Gain work experience with employers",
+    url: RISE_LINKS.internships,
+    Icon: Briefcase,
+  },
+  {
+    title: "Volunteering",
+    subtitle: "Support communities & make an impact",
+    url: RISE_LINKS.volunteering,
+    Icon: HeartHandshake,
+  },
+  {
+    title: "Self-Guided Activities",
+    subtitle: "Independent study & online tasks",
+    url: RISE_LINKS.selfGuidedActivity,
+    Icon: Compass,
+  },
+];
 
 const FACULTY_DISPLAY_NAMES = {
   "arts-humanities": "Arts & Humanities",
@@ -88,41 +118,30 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
               </a>
 
               {openDropdown === "opportunities" && (
-                <div className="absolute left-0 top-full pt-1.5 w-76 z-50">
-                  <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-xl p-2.5 space-y-0.5">
-                    <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
-                      <span>Ways to Engage</span>
+                <div className="absolute left-0 top-full pt-2 w-80 z-50">
+                  <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-xl p-2.5 space-y-1">
+                    {OPPORTUNITIES_MENU.map(({ title, subtitle, url, Icon }) => (
                       <a
-                        href="#discovery"
-                        onClick={closeMenus}
-                        className="text-[#0284C7] hover:underline normal-case font-semibold"
-                      >
-                        Browse all
-                      </a>
-                    </div>
-                    {WAYS_TO_ENGAGE.map((item) => (
-                      <a
-                        key={item.title}
-                        href={item.url}
+                        key={title}
+                        href={url}
                         onClick={() => {
-                          onNavigateExternal(item.title, item.url);
+                          onNavigateExternal(title, url);
                           closeMenus();
                         }}
-                        className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-50 group"
+                        className="flex items-center gap-3.5 px-3.5 py-3 rounded-xl hover:bg-[#ECF5FF] transition-colors group"
                       >
-                        <div className="flex items-start gap-2.5">
-                          <Compass
-                            className="w-4 h-4 text-[#00A3E0] shrink-0 mt-0.5"
-                            aria-hidden="true"
-                          />
-                          <div>
-                            <span className="block text-sm font-semibold text-[#1A1C1E] group-hover:text-[#0B1E36]">
-                              {item.title}
-                            </span>
-                            <span className="block text-xs text-slate-500">{item.subtitle}</span>
-                          </div>
+                        <Icon
+                          className="w-6 h-6 text-slate-500 group-hover:text-slate-600 shrink-0 stroke-[1.75]"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <span className="block text-[15px] font-bold text-[#1A1C1E] leading-snug">
+                            {title}
+                          </span>
+                          <span className="block text-[13px] text-slate-600 leading-snug mt-0.5">
+                            {subtitle}
+                          </span>
                         </div>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B1E36] shrink-0" />
                       </a>
                     ))}
                   </div>
@@ -299,7 +318,7 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
               Opportunities
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              {WAYS_TO_ENGAGE.map((item) => (
+              {OPPORTUNITIES_MENU.map((item) => (
                 <a
                   key={item.title}
                   href={item.url}
