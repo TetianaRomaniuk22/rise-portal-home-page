@@ -26,9 +26,9 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
       />
 
       <div className="relative max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 xl:gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 xl:gap-20 items-stretch">
           {/* Left Column (7 cols): Immediate Value Proposition */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 flex flex-col justify-between gap-7">
             <h1
               id="hero-heading"
               className="font-heading font-extrabold text-[#1A1C1E] tracking-tight text-4xl sm:text-5xl lg:text-[4.25rem] leading-[1.08] lg:-mt-3"
@@ -53,7 +53,7 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
             </p>
 
             {/* Primary & Secondary Action-Oriented CTAs */}
-            <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-3.5">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <a
                 href="#discovery"
                 onClick={() => onSelectDiscoveryTab?.("event")}
@@ -72,20 +72,20 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
             </div>
 
             {/* Three fast facts for first-time cognitive clarity */}
-            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2" aria-label="Key benefits of RISE">
-              <li className="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4" aria-label="Key benefits of RISE">
+              <li className="flex items-center gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
                 <CheckCircle2 className="w-5 h-5 text-[#0284C7] shrink-0" aria-hidden="true" />
                 <span className="text-sm font-semibold text-[#1A1C1E]">
                   Work at your own pace, all year
                 </span>
               </li>
-              <li className="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+              <li className="flex items-center gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
                 <CheckCircle2 className="w-5 h-5 text-[#7C3AED] shrink-0" aria-hidden="true" />
                 <span className="text-sm font-semibold text-[#1A1C1E]">
                   6 themed Bronze, Silver & Gold badges
                 </span>
               </li>
-              <li className="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+              <li className="flex items-center gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
                 <CheckCircle2 className="w-5 h-5 text-[#166534] shrink-0" aria-hidden="true" />
                 <span className="text-sm font-semibold text-[#1A1C1E]">
                   300 pts = Co-Curricular Credit
@@ -93,7 +93,7 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
               </li>
             </ul>
 
-            <div className="pt-4 border-t border-slate-200 flex items-center text-sm">
+            <div className="pt-5 border-t border-slate-200 flex items-center text-sm">
               <a
                 href="#how-it-works"
                 className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-[#1A1C1E] hover:underline"
