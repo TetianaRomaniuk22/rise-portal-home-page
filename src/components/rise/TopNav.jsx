@@ -252,8 +252,13 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
                           aria-hidden="true"
                         />
                         <div>
-                          <span className="block text-[15px] font-bold text-[#1A1C1E] leading-snug">
-                            {theme.title}
+                          <span className="flex items-center gap-2 text-[15px] font-bold text-[#1A1C1E] leading-snug">
+                            <span
+                              className="w-2.5 h-2.5 rounded-full shrink-0"
+                              style={{ backgroundColor: theme.colorHex }}
+                              aria-hidden="true"
+                            />
+                            <span>{theme.title}</span>
                           </span>
                           <span className="block text-[13px] text-slate-600 leading-snug mt-0.5">
                             {meta.subtitle}
