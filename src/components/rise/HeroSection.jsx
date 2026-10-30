@@ -236,24 +236,24 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
                 </div>
 
                 {/* Direct Theme Pills */}
-                <div className="pt-2">
-                  <p className="text-xs font-semibold text-slate-600 mb-2">
-                    Jump directly to a live theme category on rise.mmu.ac.uk:
+                <div className="pt-3.5 border-t border-slate-100">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+                    Explore by Theme
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2">
                     {SIX_THEMES.map((theme) => (
                       <a
                         key={theme.id}
                         href={theme.courseUrl}
                         onClick={() => onNavigateExternal(theme.title, theme.courseUrl)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-[#1A1C1E] transition-colors"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-slate-300 shadow-2xs transition-all"
                       >
                         <span
-                          className="w-2 h-2 rounded-full"
+                          className="w-2 h-2 rounded-full shrink-0"
                           style={{ backgroundColor: theme.colorHex }}
                           aria-hidden="true"
                         />
-                        {theme.title}
+                        <span>{theme.title}</span>
                       </a>
                     ))}
                   </div>
