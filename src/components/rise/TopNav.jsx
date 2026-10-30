@@ -303,7 +303,7 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex items-center justify-center p-2.5 rounded-xl border border-[#E5E7EB] bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors"
+            className="inline-flex items-center justify-center h-10 w-[104px] rounded-xl border border-[#E5E7EB] bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors"
             aria-label="Open search palette"
             title="Search"
           >
@@ -313,7 +313,7 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
           <a
             href={RISE_LINKS.login}
             onClick={() => onNavigateExternal("Moodle Log In", RISE_LINKS.login)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B1E36] hover:bg-[#003B5C] text-white text-sm font-bold shadow-2xs transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-10 w-[104px] rounded-xl bg-[#0B1E36] hover:bg-[#003B5C] text-white text-sm font-bold shadow-2xs transition-colors"
           >
             <LogIn className="w-4 h-4 text-[#00A3E0]" aria-hidden="true" />
             <span>Log In</span>
