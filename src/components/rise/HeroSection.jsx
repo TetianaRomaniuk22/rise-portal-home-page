@@ -42,16 +42,15 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
               Collect Badges.
             </h1>
 
-            <p className="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-2xl font-normal">
-              <strong className="font-bold text-[#1A1C1E]">RISE</strong> gives every Manchester
-              Metropolitan student the opportunity to take part in experiential learning — from
-              workshops, certifications, and self-study packs to volunteering and placements.
-              Accumulate <strong className="font-semibold text-[#1A1C1E]">Rise Points</strong>,
-              unlock themed <strong className="font-semibold text-[#1A1C1E]">Digital Badges</strong>{" "}
-              for LinkedIn, and earn up to{" "}
-              <strong className="font-semibold text-[#003B5C]">
+            <p className="text-lg sm:text-[1.1875rem] text-slate-600 leading-relaxed max-w-2xl font-normal tracking-[-0.01em]">
+              Build skills alongside your degree through workshops, industry certifications,
+              volunteering, and placements. Earn{" "}
+              <span className="font-semibold text-[#1A1C1E]">Rise Points</span>, unlock shareable{" "}
+              <span className="font-semibold text-[#1A1C1E]">Digital Badges</span> for LinkedIn,
+              and gain{" "}
+              <span className="font-semibold text-[#003B5C]">
                 official university transcript credit
-              </strong>
+              </span>
               .
             </p>
 
@@ -180,41 +179,59 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
                 </div>
 
                 {/* Milestone progress visual */}
-                <div className="grid grid-cols-3 gap-2.5 pt-1">
-                  <div className="p-3 rounded-xl bg-gradient-to-br from-[#F7E3D0] via-[#EED0B5] to-[#E3BA96] border-2 border-[#B86B35] shadow-2xs">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#6E3611] block">
-                      Bronze Tier
-                    </span>
-                    <span className="text-2xl font-heading font-extrabold text-[#3E1D07]">
-                      75 <span className="text-xs font-semibold">pts</span>
-                    </span>
-                    <span className="block text-[11px] text-[#5A2B0C] mt-1 leading-tight font-medium">
-                      Any theme activity or self-study
-                    </span>
+                <div className="grid grid-cols-3 gap-3 pt-1">
+                  <div className="p-3.5 rounded-2xl bg-[#FDF6F0] border-2 border-[#C87D4B] flex flex-col justify-between">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8C4619] bg-[#F3DFCE] px-2 py-0.5 rounded-md">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#B8652E]" />
+                        Bronze
+                      </span>
+                      <div className="mt-2 flex items-baseline gap-1 text-[#1A1C1E]">
+                        <span className="text-2xl font-heading font-extrabold tracking-tight">
+                          75
+                        </span>
+                        <span className="text-xs font-semibold text-slate-500">pts</span>
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-600 mt-1.5 leading-snug font-medium">
+                      Self-study or any activity
+                    </p>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-gradient-to-br from-[#F1F5F9] via-[#E2E8F0] to-[#CBD5E1] border-2 border-[#8E9AAF] shadow-2xs">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#334155] block">
-                      Silver Tier
-                    </span>
-                    <span className="text-2xl font-heading font-extrabold text-[#0F172A]">
-                      150 <span className="text-xs font-semibold">pts</span>
-                    </span>
-                    <span className="block text-[11px] text-[#334155] mt-1 leading-tight font-medium">
+                  <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border-2 border-[#94A3B8] flex flex-col justify-between">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#334155] bg-[#E2E8F0] px-2 py-0.5 rounded-md">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#64748B]" />
+                        Silver
+                      </span>
+                      <div className="mt-2 flex items-baseline gap-1 text-[#1A1C1E]">
+                        <span className="text-2xl font-heading font-extrabold tracking-tight">
+                          150
+                        </span>
+                        <span className="text-xs font-semibold text-slate-500">pts</span>
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-600 mt-1.5 leading-snug font-medium">
                       Includes 50 interactive pts
-                    </span>
+                    </p>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#FCD34D] border-2 border-[#D97706] shadow-2xs">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#78350F] block">
-                      Gold + Credit
-                    </span>
-                    <span className="text-2xl font-heading font-extrabold text-[#451A03]">
-                      300 <span className="text-xs font-semibold">pts</span>
-                    </span>
-                    <span className="block text-[11px] text-[#78350F] mt-1 leading-tight font-medium">
-                      Includes 100 applied pts
-                    </span>
+                  <div className="p-3.5 rounded-2xl bg-[#FFFBEB] border-2 border-[#EAB308] flex flex-col justify-between">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#854D0E] bg-[#FEF08A] px-2 py-0.5 rounded-md">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#CA8A04]" />
+                        Gold
+                      </span>
+                      <div className="mt-2 flex items-baseline gap-1 text-[#1A1C1E]">
+                        <span className="text-2xl font-heading font-extrabold tracking-tight">
+                          300
+                        </span>
+                        <span className="text-xs font-semibold text-slate-500">pts</span>
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-600 mt-1.5 leading-snug font-medium">
+                      100 applied pts + Credit
+                    </p>
                   </div>
                 </div>
 
