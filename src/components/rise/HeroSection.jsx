@@ -181,14 +181,14 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
 
                 {/* Milestone progress visual */}
                 <div className="grid grid-cols-3 gap-2.5 pt-1">
-                  <div className="p-3 rounded-xl bg-amber-50/90 border border-amber-200">
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-900 block">
+                  <div className="p-3 rounded-xl bg-[#F9EBE0] border border-[#C87D55]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#7C3F19] block">
                       Bronze Tier
                     </span>
-                    <span className="text-2xl font-heading font-extrabold text-amber-950">
+                    <span className="text-2xl font-heading font-extrabold text-[#4A2511]">
                       75 <span className="text-xs font-semibold">pts</span>
                     </span>
-                    <span className="block text-[11px] text-amber-900 mt-1 leading-tight">
+                    <span className="block text-[11px] text-[#6B3410] mt-1 leading-tight">
                       Any theme activity or self-study
                     </span>
                   </div>
