@@ -89,20 +89,16 @@ export default function HeroSection({ onNavigateExternal }) {
             <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3.5">
               <a
                 href="#themes"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#003B5C] hover:bg-[#002840] text-white font-bold text-base sm:text-lg shadow-md hover:shadow-lg transition-all"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#0B1E36] hover:bg-[#003B5C] text-white font-bold text-base sm:text-lg shadow-md hover:shadow-lg transition-all"
               >
-                <span>Explore the 6 Themes</span>
-                <ArrowRight className="w-5 h-5 text-[#00B4FF]" aria-hidden="true" />
+                <span>Explore Themes & Badges →</span>
               </a>
 
               <a
-                href={RISE_LINKS.eventsAll}
-                onClick={() => onNavigateExternal("Browse Live Events", RISE_LINKS.eventsAll)}
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white hover:bg-slate-50 text-[#1A1C1E] border-2 border-slate-300 hover:border-[#003B5C] font-bold text-base sm:text-lg transition-colors"
+                href="#discovery"
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white hover:bg-slate-50 text-[#1A1C1E] border-2 border-[#E5E7EB] hover:border-[#0B1E36] font-bold text-base sm:text-lg transition-colors"
               >
-                <Calendar className="w-5 h-5 text-[#00A3E0]" aria-hidden="true" />
-                <span>Browse Upcoming Events</span>
-                <ArrowUpRight className="w-4 h-4 text-slate-500" aria-hidden="true" />
+                <span>Browse Courses & Events ↓</span>
               </a>
             </div>
 

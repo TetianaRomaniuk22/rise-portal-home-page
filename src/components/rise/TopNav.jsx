@@ -6,14 +6,43 @@ import {
   ArrowUpRight,
   ChevronDown,
   LogIn,
-  Calendar,
-  Award,
   FileCheck2,
   Briefcase,
-  Sparkles,
+  Award,
+  GraduationCap,
 } from "lucide-react";
 import { RISE_LINKS, SIX_THEMES, FACULTIES } from "@/data/riseData";
 import { RiseWordmark, EStripeBar } from "./RiseWordmark";
+
+const FACULTY_DISPLAY_NAMES = {
+  "arts-humanities": "Arts & Humanities",
+  "business-law": "Business & Law",
+  "health-education": "Health & Education",
+  "science-engineering": "Science & Engineering",
+};
+
+const MY_RISE_ITEMS = [
+  {
+    label: "Portfolio",
+    subtitle: "View your badges & earned points",
+    url: RISE_LINKS.yourPortfolio,
+  },
+  {
+    label: "Points Claim",
+    subtitle: "Log independent activities & hours",
+    url: RISE_LINKS.selfClaimPoints,
+  },
+  {
+    label: "Future Me Plan",
+    subtitle: "Personal development pathway",
+    url: RISE_LINKS.futureMePlan,
+  },
+  {
+    label: "Credit Tracker",
+    subtitle: "300pt co-curricular transcript credit",
+    url: RISE_LINKS.coCurricularCredit,
+  },
+];
 
 export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -25,54 +54,56 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E5E7EB] shadow-2xs">
       <EStripeBar />
 
-      {/* Top institutional utility strip for returning students */}
-      <div className="bg-[#003B5C] text-white text-xs">
+      {/* Top Dark Blue Utility Bar */}
+      <div className="bg-[#0B1E36] text-white text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-[#00B4FF]" aria-hidden="true" />
-            <span className="font-medium">
-              Manchester Metropolitan University — Official RISE Co-Curricular Portal
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00A3E0]" aria-hidden="true" />
+            <span className="text-slate-300 font-medium tracking-wide">
+              Manchester Metropolitan University · RISE
             </span>
           </div>
-          <div className="flex items-center gap-4 sm:gap-6">
+
+          <div className="flex items-center gap-4 sm:gap-5">
             <a
               href={RISE_LINKS.selfClaimPoints}
-              onClick={() => onNavigateExternal("Self-Claim Points", RISE_LINKS.selfClaimPoints)}
-              className="hover:underline font-semibold inline-flex items-center gap-1 text-sky-100 hover:text-white"
+              onClick={() => onNavigateExternal("Claim Points", RISE_LINKS.selfClaimPoints)}
+              className="hover:underline font-semibold inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors"
             >
-              <FileCheck2 className="w-3.5 h-3.5" aria-hidden="true" />
-              Self-Claim Points
+              <FileCheck2 className="w-3.5 h-3.5 text-[#00A3E0]" aria-hidden="true" />
+              <span>Claim Points</span>
             </a>
+
             <a
               href={RISE_LINKS.yourPortfolio}
-              onClick={() => onNavigateExternal("Your Portfolio", RISE_LINKS.yourPortfolio)}
-              className="hover:underline font-semibold inline-flex items-center gap-1 text-sky-100 hover:text-white"
+              onClick={() => onNavigateExternal("My Portfolio", RISE_LINKS.yourPortfolio)}
+              className="hover:underline font-semibold inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors"
             >
-              <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
-              Your Portfolio
+              <Briefcase className="w-3.5 h-3.5 text-[#00A3E0]" aria-hidden="true" />
+              <span>My Portfolio</span>
             </a>
+
             <a
-              href={RISE_LINKS.coCurricularCredit}
-              onClick={() =>
-                onNavigateExternal("Co-Curricular Credit", RISE_LINKS.coCurricularCredit)
-              }
-              className="hidden md:inline-flex items-center gap-1 hover:underline font-semibold text-sky-100 hover:text-white"
+              href="#how-it-works"
+              title="See how Rise points and badges work"
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-semibold text-sky-200 hover:text-white transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              300pt Transcript Credit
+              <Award className="w-3 h-3 text-[#00A3E0]" aria-hidden="true" />
+              <span>Points Balance: 0 pts</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main 5-pillar Command Center Navigation */}
+      {/* Main White Navbar */}
       <nav
         aria-label="Primary RISE Navigation"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4"
       >
+        {/* Far Left: MMU Logo + RISE Logo */}
         <div className="flex items-center gap-4">
           <a
             href="#top"
@@ -88,19 +119,9 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
           </a>
         </div>
 
-        {/* Desktop 5 Pillars (< 8 items as mandated by PRD) */}
-        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
-          {/* Pillar 1: Events */}
-          <a
-            href={RISE_LINKS.eventsAll}
-            onClick={() => onNavigateExternal("Events", RISE_LINKS.eventsAll)}
-            className="px-3.5 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-100 hover:text-[#003B5C] transition-colors inline-flex items-center gap-1.5"
-          >
-            <Calendar className="w-4 h-4 text-[#00A3E0]" aria-hidden="true" />
-            Events
-          </a>
-
-          {/* Pillar 2: Themes & Badges (in-page anchor + quick dropdown) */}
+        {/* Desktop Refactored Navigation Links */}
+        <div className="hidden lg:flex items-center gap-1.5 xl:gap-2">
+          {/* 1. Themes & Badges Dropdown */}
           <div
             className="relative"
             onMouseEnter={() => setOpenDropdown("themes")}
@@ -112,25 +133,25 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
               aria-expanded={openDropdown === "themes"}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-1.5 ${
                 activeSection === "themes"
-                  ? "bg-sky-50 text-[#003B5C]"
-                  : "text-[#1A1C1E] hover:bg-slate-100 hover:text-[#003B5C]"
+                  ? "bg-sky-50 text-[#0B1E36]"
+                  : "text-[#1A1C1E] hover:bg-slate-100 hover:text-[#0B1E36]"
               }`}
             >
-              Themes & Badges
+              <span>Themes & Badges</span>
               <ChevronDown className="w-4 h-4 text-slate-500" aria-hidden="true" />
             </a>
 
             {openDropdown === "themes" && (
-              <div className="absolute left-0 top-full pt-1 w-80 z-50">
-                <div className="bg-white rounded-xl border border-slate-200 shadow-xl p-3 grid grid-cols-1 gap-1">
-                  <div className="px-2.5 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
-                    <span>The 6 RISE Themes</span>
+              <div className="absolute left-0 top-full pt-1.5 w-76 z-50">
+                <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-xl p-2.5 grid grid-cols-1 gap-0.5">
+                  <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
+                    <span>6 RISE Themes</span>
                     <a
                       href="#themes"
                       onClick={closeMenus}
-                      className="text-[#0369A1] hover:underline normal-case font-semibold"
+                      className="text-[#0284C7] hover:underline normal-case font-semibold"
                     >
-                      View Grid
+                      View all
                     </a>
                   </div>
                   {SIX_THEMES.map((theme) => (
@@ -149,136 +170,145 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
                           style={{ backgroundColor: theme.colorHex }}
                           aria-hidden="true"
                         />
-                        {theme.title}
+                        <span>{theme.title}</span>
                       </span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#003B5C]" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B1E36]" />
                     </a>
                   ))}
-                  <div className="border-t border-slate-100 mt-1 pt-2 px-2">
-                    <a
-                      href={RISE_LINKS.themesAndBadgesLearnMore}
-                      onClick={() =>
-                        onNavigateExternal(
-                          "Themes & Badges Guide",
-                          RISE_LINKS.themesAndBadgesLearnMore
-                        )
-                      }
-                      className="flex items-center justify-between text-xs font-bold text-[#003B5C] hover:underline py-1"
-                    >
-                      <span>How Bronze, Silver & Gold Badges Work</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Pillar 3: Find Your Faculty */}
-          <a
-            href="#faculties"
-            className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
-              activeSection === "faculties"
-                ? "bg-sky-50 text-[#003B5C]"
-                : "text-[#1A1C1E] hover:bg-slate-100 hover:text-[#003B5C]"
-            }`}
-          >
-            Find Your Faculty
-          </a>
-
-          {/* Pillar 4: Your Rise Platform */}
+          {/* 2. Faculties Dropdown */}
           <div
             className="relative"
-            onMouseEnter={() => setOpenDropdown("platform")}
+            onMouseEnter={() => setOpenDropdown("faculties")}
+            onMouseLeave={() => setOpenDropdown(null)}
+          >
+            <a
+              href="#faculties"
+              onClick={() => setOpenDropdown(null)}
+              aria-expanded={openDropdown === "faculties"}
+              className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-1.5 ${
+                activeSection === "faculties"
+                  ? "bg-sky-50 text-[#0B1E36]"
+                  : "text-[#1A1C1E] hover:bg-slate-100 hover:text-[#0B1E36]"
+              }`}
+            >
+              <span>Faculties</span>
+              <ChevronDown className="w-4 h-4 text-slate-500" aria-hidden="true" />
+            </a>
+
+            {openDropdown === "faculties" && (
+              <div className="absolute left-0 top-full pt-1.5 w-72 z-50">
+                <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-xl p-2.5 space-y-0.5">
+                  <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
+                    <span>MMU Faculties</span>
+                    <a
+                      href="#faculties"
+                      onClick={closeMenus}
+                      className="text-[#0284C7] hover:underline normal-case font-semibold"
+                    >
+                      Pathways
+                    </a>
+                  </div>
+                  {FACULTIES.map((faculty) => {
+                    const displayLabel = FACULTY_DISPLAY_NAMES[faculty.id] || faculty.name;
+                    return (
+                      <a
+                        key={faculty.id}
+                        href={faculty.tagUrl}
+                        onClick={() => {
+                          onNavigateExternal(displayLabel, faculty.tagUrl);
+                          closeMenus();
+                        }}
+                        className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-50 group"
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <GraduationCap
+                            className="w-4 h-4 text-[#00A3E0] shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{displayLabel}</span>
+                        </span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B1E36]" />
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* 3. My RISE Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setOpenDropdown("my-rise")}
             onMouseLeave={() => setOpenDropdown(null)}
           >
             <a
               href="#platform"
               onClick={() => setOpenDropdown(null)}
-              aria-expanded={openDropdown === "platform"}
+              aria-expanded={openDropdown === "my-rise"}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-1.5 ${
                 activeSection === "platform"
-                  ? "bg-sky-50 text-[#003B5C]"
-                  : "text-[#1A1C1E] hover:bg-slate-100 hover:text-[#003B5C]"
+                  ? "bg-sky-50 text-[#0B1E36]"
+                  : "text-[#1A1C1E] hover:bg-slate-100 hover:text-[#0B1E36]"
               }`}
             >
-              Your Rise Platform
+              <span>My RISE</span>
               <ChevronDown className="w-4 h-4 text-slate-500" aria-hidden="true" />
             </a>
 
-            {openDropdown === "platform" && (
-              <div className="absolute left-0 top-full pt-1 w-72 z-50">
-                <div className="bg-white rounded-xl border border-slate-200 shadow-xl p-3 space-y-1">
-                  <a
-                    href={RISE_LINKS.selfClaimPoints}
-                    onClick={() =>
-                      onNavigateExternal("Self-Claim Points", RISE_LINKS.selfClaimPoints)
-                    }
-                    className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-50"
-                  >
-                    <span>Self-Claim Points</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
-                  </a>
-                  <a
-                    href={RISE_LINKS.yourPortfolio}
-                    onClick={() => onNavigateExternal("Your Portfolio", RISE_LINKS.yourPortfolio)}
-                    className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-50"
-                  >
-                    <span>Your Portfolio</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
-                  </a>
-                  <a
-                    href={RISE_LINKS.coCurricularCredit}
-                    onClick={() =>
-                      onNavigateExternal("Co-Curricular Credit", RISE_LINKS.coCurricularCredit)
-                    }
-                    className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-50"
-                  >
-                    <span>Earning Co-Curricular Credit</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
-                  </a>
-                  <a
-                    href={RISE_LINKS.futureMePlan}
-                    onClick={() => onNavigateExternal("Future Me Plan", RISE_LINKS.futureMePlan)}
-                    className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-50"
-                  >
-                    <span>Future Me Plan</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
-                  </a>
-                  <a
-                    href={RISE_LINKS.connect}
-                    onClick={() => onNavigateExternal("Connect", RISE_LINKS.connect)}
-                    className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-50"
-                  >
-                    <span>Connect with Rise</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
-                  </a>
+            {openDropdown === "my-rise" && (
+              <div className="absolute left-0 top-full pt-1.5 w-72 z-50">
+                <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-xl p-2.5 space-y-0.5">
+                  {MY_RISE_ITEMS.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.url}
+                      onClick={() => {
+                        onNavigateExternal(item.label, item.url);
+                        closeMenus();
+                      }}
+                      className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-50 group"
+                    >
+                      <div>
+                        <span className="block text-sm font-semibold text-[#1A1C1E] group-hover:text-[#0B1E36]">
+                          {item.label}
+                        </span>
+                        <span className="block text-xs text-slate-500">{item.subtitle}</span>
+                      </div>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B1E36] shrink-0" />
+                    </a>
+                  ))}
                 </div>
               </div>
             )}
           </div>
 
-          {/* Pillar 5: About Rise */}
+          {/* 4. About */}
           <a
             href={RISE_LINKS.aboutRise}
-            onClick={() => onNavigateExternal("About Rise", RISE_LINKS.aboutRise)}
-            className="px-3.5 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-100 hover:text-[#003B5C] transition-colors"
+            onClick={() => onNavigateExternal("About", RISE_LINKS.aboutRise)}
+            className="px-3.5 py-2 rounded-lg text-sm font-semibold text-[#1A1C1E] hover:bg-slate-100 hover:text-[#0B1E36] transition-colors"
           >
-            About Rise
+            About
           </a>
         </div>
 
-        {/* Right Actions: Quick Search (Cmd+K) + Log in */}
+        {/* Right Actions: Minimalist Search Icon + ⌘K Badge ONLY, plus Log In CTA */}
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-sm font-medium text-slate-700 transition-colors"
-            aria-label="Quick search RISE pages and faculties (Shortcut Command K)"
+            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-[#E5E7EB] bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors"
+            aria-label="Open search palette (Command K)"
+            title="Search (⌘K)"
           >
             <Search className="w-4 h-4 text-[#00A3E0]" aria-hidden="true" />
-            <span className="hidden sm:inline">Quick Find</span>
-            <kbd className="hidden md:inline-block text-[11px] font-mono font-semibold bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-600">
+            <kbd className="text-[11px] font-mono font-semibold bg-white px-1.5 py-0.5 rounded border border-[#E5E7EB] text-slate-600">
               ⌘K
             </kbd>
           </button>
@@ -286,9 +316,9 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
           <a
             href={RISE_LINKS.login}
             onClick={() => onNavigateExternal("Moodle Log In", RISE_LINKS.login)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#003B5C] hover:bg-[#002840] text-white text-sm font-bold shadow-xs transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B1E36] hover:bg-[#003B5C] text-white text-sm font-bold shadow-2xs transition-colors"
           >
-            <LogIn className="w-4 h-4 text-[#00B4FF]" aria-hidden="true" />
+            <LogIn className="w-4 h-4 text-[#00A3E0]" aria-hidden="true" />
             <span>Log In</span>
           </a>
 
@@ -299,7 +329,7 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="lg:hidden p-2.5 rounded-xl border border-slate-300 text-[#1A1C1E] hover:bg-slate-100"
+            className="lg:hidden p-2.5 rounded-xl border border-[#E5E7EB] text-[#1A1C1E] hover:bg-slate-100"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -310,110 +340,114 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
       {mobileMenuOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="lg:hidden border-t border-slate-200 bg-white px-4 pt-4 pb-6 space-y-5 max-h-[82vh] overflow-y-auto shadow-xl"
+          className="lg:hidden border-t border-[#E5E7EB] bg-white px-4 pt-4 pb-6 space-y-5 max-h-[82vh] overflow-y-auto shadow-xl"
         >
           <div className="grid grid-cols-2 gap-2.5">
             <a
               href={RISE_LINKS.selfClaimPoints}
               onClick={() => {
-                onNavigateExternal("Self-Claim Points", RISE_LINKS.selfClaimPoints);
+                onNavigateExternal("Claim Points", RISE_LINKS.selfClaimPoints);
                 closeMenus();
               }}
-              className="flex items-center justify-between p-3 rounded-xl bg-sky-50 border border-sky-200 text-sm font-bold text-[#003B5C]"
+              className="flex items-center justify-between p-3 rounded-xl bg-sky-50 border border-sky-200 text-sm font-bold text-[#0B1E36]"
             >
-              <span>Self-Claim Points</span>
+              <span>Claim Points</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
             <a
               href={RISE_LINKS.yourPortfolio}
               onClick={() => {
-                onNavigateExternal("Your Portfolio", RISE_LINKS.yourPortfolio);
+                onNavigateExternal("My Portfolio", RISE_LINKS.yourPortfolio);
                 closeMenus();
               }}
-              className="flex items-center justify-between p-3 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-[#1A1C1E]"
+              className="flex items-center justify-between p-3 rounded-xl bg-slate-100 border border-[#E5E7EB] text-sm font-bold text-[#1A1C1E]"
             >
-              <span>Your Portfolio</span>
+              <span>My Portfolio</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
 
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500 px-1 mb-2">
-              Jump to Section
+              Themes & Badges
             </p>
-            <div className="flex flex-col space-y-1">
-              <a
-                href="#how-it-works"
-                onClick={closeMenus}
-                className="px-3 py-2.5 rounded-lg text-base font-semibold text-[#1A1C1E] hover:bg-slate-100"
-              >
-                How RISE Works (Points & Badges)
-              </a>
-              <a
-                href="#themes"
-                onClick={closeMenus}
-                className="px-3 py-2.5 rounded-lg text-base font-semibold text-[#1A1C1E] hover:bg-slate-100"
-              >
-                Explore the 6 Themes
-              </a>
-              <a
-                href="#faculties"
-                onClick={closeMenus}
-                className="px-3 py-2.5 rounded-lg text-base font-semibold text-[#1A1C1E] hover:bg-slate-100"
-              >
-                Find Your Faculty
-              </a>
-              <a
-                href="#platform"
-                onClick={closeMenus}
-                className="px-3 py-2.5 rounded-lg text-base font-semibold text-[#1A1C1E] hover:bg-slate-100"
-              >
-                Your Rise Platform & Tools
-              </a>
+            <div className="grid grid-cols-2 gap-1.5">
+              {SIX_THEMES.map((theme) => (
+                <a
+                  key={theme.id}
+                  href={theme.courseUrl}
+                  onClick={() => {
+                    onNavigateExternal(theme.title, theme.courseUrl);
+                    closeMenus();
+                  }}
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-50 text-sm font-semibold text-[#1A1C1E]"
+                >
+                  <span
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ backgroundColor: theme.colorHex }}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{theme.title}</span>
+                </a>
+              ))}
             </div>
           </div>
 
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500 px-1 mb-2">
-              Direct Links to rise.mmu.ac.uk
+              Faculties
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              <a
-                href={RISE_LINKS.eventsAll}
-                onClick={() => {
-                  onNavigateExternal("Events", RISE_LINKS.eventsAll);
-                  closeMenus();
-                }}
-                className="flex items-center justify-between px-3 py-2.5 rounded-lg bg-slate-50 text-sm font-semibold text-[#1A1C1E]"
-              >
-                <span>All Upcoming Events</span>
-                <ArrowUpRight className="w-4 h-4 text-slate-500" />
-              </a>
+              {FACULTIES.map((f) => {
+                const displayLabel = FACULTY_DISPLAY_NAMES[f.id] || f.name;
+                return (
+                  <a
+                    key={f.id}
+                    href={f.tagUrl}
+                    onClick={() => {
+                      onNavigateExternal(displayLabel, f.tagUrl);
+                      closeMenus();
+                    }}
+                    className="flex items-center justify-between px-3 py-2.5 rounded-lg bg-slate-50 text-sm font-semibold text-[#1A1C1E]"
+                  >
+                    <span>{displayLabel}</span>
+                    <ArrowUpRight className="w-4 h-4 text-slate-500" />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 px-1 mb-2">
+              My RISE & About
+            </p>
+            <div className="grid grid-cols-2 gap-1.5">
+              {MY_RISE_ITEMS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.url}
+                  onClick={() => {
+                    onNavigateExternal(item.label, item.url);
+                    closeMenus();
+                  }}
+                  className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 text-sm font-semibold text-[#1A1C1E]"
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
+                </a>
+              ))}
               <a
                 href={RISE_LINKS.aboutRise}
                 onClick={() => {
-                  onNavigateExternal("About Rise", RISE_LINKS.aboutRise);
+                  onNavigateExternal("About", RISE_LINKS.aboutRise);
                   closeMenus();
                 }}
-                className="flex items-center justify-between px-3 py-2.5 rounded-lg bg-slate-50 text-sm font-semibold text-[#1A1C1E]"
+                className="col-span-2 flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 text-sm font-semibold text-[#1A1C1E]"
               >
-                <span>About Rise</span>
-                <ArrowUpRight className="w-4 h-4 text-slate-500" />
+                <span>About RISE</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
               </a>
-              {FACULTIES.map((f) => (
-                <a
-                  key={f.id}
-                  href={f.tagUrl}
-                  onClick={() => {
-                    onNavigateExternal(f.name, f.tagUrl);
-                    closeMenus();
-                  }}
-                  className="flex items-center justify-between px-3 py-2.5 rounded-lg bg-slate-50 text-sm font-semibold text-[#1A1C1E]"
-                >
-                  <span>{f.name}</span>
-                  <ArrowUpRight className="w-4 h-4 text-slate-500" />
-                </a>
-              ))}
             </div>
           </div>
         </div>

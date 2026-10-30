@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import TopNav from "@/components/rise/TopNav";
 import HeroSection from "@/components/rise/HeroSection";
+import DiscoverySection from "@/components/rise/DiscoverySection";
 import PointToBadgeSection from "@/components/rise/PointToBadgeSection";
 import SpectrumThemesGrid from "@/components/rise/SpectrumThemesGrid";
 import FacultyPathwaysSection from "@/components/rise/FacultyPathwaysSection";
@@ -25,7 +26,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["top", "how-it-works", "themes", "faculties", "platform"];
+    const sectionIds = ["top", "discovery", "how-it-works", "themes", "faculties", "platform"];
     const handleScroll = () => {
       const scrollPos = window.scrollY + 220;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -80,6 +81,7 @@ export default function Home() {
 
       <main id="maincontent" className="flex-1">
         <HeroSection onNavigateExternal={handleNavigateExternal} />
+        <DiscoverySection onNavigateExternal={handleNavigateExternal} />
         <PointToBadgeSection onNavigateExternal={handleNavigateExternal} />
         <SpectrumThemesGrid onNavigateExternal={handleNavigateExternal} />
         <FacultyPathwaysSection onNavigateExternal={handleNavigateExternal} />
