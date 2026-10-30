@@ -126,23 +126,24 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
         aria-label="Primary RISE Navigation"
         className="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5 h-20 flex items-center justify-between gap-4"
       >
-        {/* Left: MMU Logo + RISE Logo + Navigation Links */}
-        <div className="flex items-center gap-6 xl:gap-8">
-          <a
-            href="#top"
-            className="flex items-center gap-3.5 rounded-lg py-1 pr-2 shrink-0"
-            aria-label="RISE at Manchester Metropolitan University — Back to top"
-          >
-            <img
-              src={RISE_LINKS.mmuLogo}
-              alt="Manchester Metropolitan University"
-              className="h-12 lg:h-[52px] w-auto object-contain hidden sm:block"
-            />
-            <RiseWordmark size="lg" showUniversity={false} />
-          </a>
+        {/* Left: MMU Logo + RISE Logo */}
+        <a
+          href="#top"
+          className="flex items-center gap-3.5 rounded-lg py-1 pr-2 shrink-0"
+          aria-label="RISE at Manchester Metropolitan University — Back to top"
+        >
+          <img
+            src={RISE_LINKS.mmuLogo}
+            alt="Manchester Metropolitan University"
+            className="h-12 lg:h-[52px] w-auto object-contain hidden sm:block"
+          />
+          <RiseWordmark size="lg" showUniversity={false} />
+        </a>
 
-          {/* Desktop Navigation Links aligned to the left */}
-          <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+        {/* Right: 4 Navigation Links + Search + Log In */}
+        <div className="flex items-center gap-2.5">
+          {/* Desktop Navigation Links aligned to the right */}
+          <div className="hidden lg:flex items-center gap-1 xl:gap-1.5 mr-2">
             {/* Home */}
             <a
               href="#top"
@@ -333,10 +334,7 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
           </div>
 
           </div>
-        </div>
 
-        {/* Right Actions: Minimalist Search Icon + ⌘K Badge ONLY, plus Log In CTA */}
-        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenSearch}
