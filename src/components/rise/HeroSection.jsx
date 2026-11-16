@@ -98,7 +98,7 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
                 href="#how-it-works"
                 className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-[#1A1C1E] hover:underline"
               >
-                New to RISE? See how points work ↓
+                See how RISE works ↓
               </a>
             </div>
           </div>
