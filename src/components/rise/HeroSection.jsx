@@ -37,7 +37,7 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
               <span className="text-[#003B5C]">
                 Earn Points,
               </span>{" "}
-              Collect Badges.
+              <span className="text-[#0B1E36]">Collect Badges.</span>
             </h1>
 
             <p className="text-lg sm:text-[1.1875rem] text-slate-600 leading-relaxed w-full text-justify font-normal tracking-[-0.01em]">
