@@ -88,10 +88,7 @@ export default function PointToBadgeSection({ onNavigateExternal }) {
                     aria-hidden="true"
                   />
 
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700">
-                      Step {item.step} · {item.verb}
-                    </span>
+                  <div className="flex items-center justify-start mb-4">
                     <div
                       className="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-xs"
                       style={{ backgroundColor: item.accentHex }}
