@@ -28,7 +28,7 @@ export default function SpectrumThemesGrid({ onNavigateExternal }) {
     <section
       id="themes"
       aria-labelledby="themes-heading"
-      className="py-20 lg:py-28 bg-[#F8FAFC] border-b border-slate-200"
+      className="pt-10 lg:pt-12 pb-20 lg:pb-28 bg-[#F8FAFC] border-b border-slate-200"
     >
       <div className="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5 space-y-12">
         {/* Header + Filter Controls */}

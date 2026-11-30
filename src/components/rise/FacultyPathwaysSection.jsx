@@ -7,7 +7,7 @@ export default function FacultyPathwaysSection({ onNavigateExternal }) {
     <section
       id="faculties"
       aria-labelledby="faculties-heading"
-      className="py-20 lg:py-28 bg-white border-b border-slate-200"
+      className="pt-10 lg:pt-12 pb-20 lg:pb-28 bg-white border-b border-slate-200"
     >
       <div className="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5 space-y-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
