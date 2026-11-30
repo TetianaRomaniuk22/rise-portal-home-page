@@ -267,7 +267,11 @@ export default function DiscoverySection({
                   <a
                     href={item.url}
                     onClick={() => onNavigateExternal(item.title, item.url)}
-                    className="w-full inline-flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-colors bg-[#00A3E0] hover:bg-[#0284C7] text-slate-950 hover:text-white"
+                    className={`w-full inline-flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-colors ${
+                      isCourse
+                        ? "bg-[#0B1E36] hover:bg-[#003B5C] text-white"
+                        : "bg-[#00A3E0] hover:bg-[#0284C7] text-slate-950 hover:text-white"
+                    }`}
                   >
                     <span>{item.actionLabel}</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
