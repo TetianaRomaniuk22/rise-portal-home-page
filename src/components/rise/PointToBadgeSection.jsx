@@ -221,19 +221,21 @@ export default function PointToBadgeSection({ onNavigateExternal }) {
                 <span className="text-xs font-semibold text-[#0369A1]">Shareable on LinkedIn</span>
               </div>
               <div className="grid grid-cols-2 gap-4">
-                {SIX_THEMES.filter((t) => t.badgeImg).map((theme) => (
+                {SIX_THEMES.map((theme) => (
                   <a
                     key={theme.id}
                     href={theme.courseUrl}
                     onClick={() => onNavigateExternal(theme.title, theme.courseUrl)}
                     className="group p-3 rounded-xl border border-slate-200 hover:border-[#00A3E0] bg-slate-50/60 hover:bg-white transition-all flex flex-col items-center text-center"
                   >
-                    <img
-                      src={theme.badgeImg}
-                      alt={`${theme.title} Gold Rise Digital Badge`}
-                      className="w-20 h-20 object-contain group-hover:scale-105 transition-transform"
-                      loading="lazy"
-                    />
+                    <div
+                      className="w-20 h-20 rounded-full flex items-center justify-center ring-4 ring-white shadow-md group-hover:scale-105 transition-transform"
+                      style={{ backgroundColor: theme.colorHex }}
+                      role="img"
+                      aria-label={`${theme.title} Rise Digital Badge`}
+                    >
+                      <Award className="w-10 h-10 text-white" aria-hidden="true" />
+                    </div>
                     <span className="mt-2 text-xs font-bold text-[#1A1C1E] group-hover:text-[#003B5C]">
                       {theme.title}
                     </span>
