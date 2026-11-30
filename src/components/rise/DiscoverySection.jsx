@@ -3,9 +3,7 @@ import {
   Clock,
   Calendar,
   MapPin,
-  Award,
   ArrowUpRight,
-  ArrowRight,
   BookOpen,
   Users,
 } from "lucide-react";
@@ -243,37 +241,23 @@ export default function DiscoverySection({
 
                     {/* 3. Meta Info */}
                     <div className="pt-2 space-y-2 text-sm text-slate-600 border-t border-slate-100">
-                      {isCourse ? (
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                            <Clock className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
-                            {item.duration}
-                          </span>
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-[#0369A1] text-xs font-extrabold">
-                            <Award className="w-3.5 h-3.5 text-[#00A3E0]" aria-hidden="true" />
-                            {item.points}
-                          </span>
-                        </div>
-                      ) : (
-                        <>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                              <Calendar
-                                className="w-4 h-4 text-[#00A3E0] shrink-0"
-                                aria-hidden="true"
-                              />
-                              {item.dateTime}
-                            </span>
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-[#0369A1] text-xs font-extrabold">
-                              {item.points}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-                            <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
-                            <span>Location: {item.location}</span>
-                          </div>
-                        </>
-                      )}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+                          {isCourse ? (
+                            <Clock className="w-4 h-4 text-[#00A3E0] shrink-0" aria-hidden="true" />
+                          ) : (
+                            <Calendar className="w-4 h-4 text-[#00A3E0] shrink-0" aria-hidden="true" />
+                          )}
+                          {isCourse ? item.duration : item.dateTime}
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-[#0369A1] text-xs font-extrabold">
+                          {item.points}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+                        <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+                        <span>Location: {isCourse ? "Online" : item.location}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -283,11 +267,7 @@ export default function DiscoverySection({
                   <a
                     href={item.url}
                     onClick={() => onNavigateExternal(item.title, item.url)}
-                    className={`w-full inline-flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-colors ${
-                      isCourse
-                        ? "bg-[#0B1E36] hover:bg-[#003B5C] text-white"
-                        : "bg-[#00A3E0] hover:bg-[#0284C7] text-slate-950 hover:text-white"
-                    }`}
+                    className="w-full inline-flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-colors bg-[#00A3E0] hover:bg-[#0284C7] text-slate-950 hover:text-white"
                   >
                     <span>{item.actionLabel}</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
