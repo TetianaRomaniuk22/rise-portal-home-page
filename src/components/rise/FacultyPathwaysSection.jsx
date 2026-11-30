@@ -1,6 +1,6 @@
 import React from "react";
-import { GraduationCap, Calendar, Wrench, ArrowUpRight } from "lucide-react";
-import { FACULTIES, RISE_LINKS } from "@/data/riseData";
+import { GraduationCap, Calendar, ArrowUpRight } from "lucide-react";
+import { FACULTIES } from "@/data/riseData";
 
 export default function FacultyPathwaysSection({ onNavigateExternal }) {
   return (
@@ -27,18 +27,6 @@ export default function FacultyPathwaysSection({ onNavigateExternal }) {
               events, workshops, and training resources directly relevant to your studies.
             </p>
           </div>
-
-          <a
-            href={RISE_LINKS.trainingAndSupport}
-            onClick={() =>
-              onNavigateExternal("Training and Support", RISE_LINKS.trainingAndSupport)
-            }
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-bold text-[#1A1C1E] transition-colors shrink-0"
-          >
-            <Wrench className="w-4 h-4 text-[#003B5C]" aria-hidden="true" />
-            <span>All Training & Support Resources</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
         </div>
 
         {/* 4 Faculty Cards */}
