@@ -235,7 +235,7 @@ export default function DiscoverySection({
                     </div>
 
                     {/* 2. Title */}
-                    <h3 className="font-heading font-bold text-lg text-[#1A1C1E] group-hover:text-[#0B1E36] leading-snug">
+                    <h3 className="font-heading font-bold text-lg text-[#1A1C1E] group-hover:text-[#0B1E36] leading-snug min-h-[3.1rem]">
                       {item.title}
                     </h3>
 
