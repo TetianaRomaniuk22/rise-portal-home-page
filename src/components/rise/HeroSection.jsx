@@ -12,7 +12,7 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-white to-white pt-8 pb-16 lg:pt-12 lg:pb-24 border-b border-slate-200"
+      className="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-white to-white pt-8 pb-10 lg:pt-12 lg:pb-12 border-b border-slate-200"
     >
       {/* Subtle architectural grid background */}
       <div
