@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowUpRight, Calendar, BookOpen, Compass, Filter } from "lucide-react";
+import { ArrowUpRight, BookOpen, Compass, Filter } from "lucide-react";
 import { SIX_THEMES, RISE_LINKS } from "@/data/riseData";
 
 export default function SpectrumThemesGrid({ onNavigateExternal }) {
@@ -155,27 +155,6 @@ export default function SpectrumThemesGrid({ onNavigateExternal }) {
                   </span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <a
-                    href={theme.eventsUrl}
-                    onClick={() => onNavigateExternal(`${theme.title} Events`, theme.eventsUrl)}
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-300 hover:border-[#003B5C] text-xs font-bold text-[#1A1C1E] transition-colors"
-                  >
-                    <Calendar className="w-3.5 h-3.5 text-[#00A3E0]" aria-hidden="true" />
-                    <span>{theme.title} Events</span>
-                  </a>
-                  <a
-                    href={theme.calendarUrl}
-                    onClick={() =>
-                      onNavigateExternal(`${theme.title} Upcoming Calendar`, theme.calendarUrl)
-                    }
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-300 hover:border-[#003B5C] text-xs font-bold text-[#1A1C1E] transition-colors"
-                  >
-                    <span>Upcoming Calendar</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
-                  </a>
-                </div>
               </div>
             </article>
           ))}
