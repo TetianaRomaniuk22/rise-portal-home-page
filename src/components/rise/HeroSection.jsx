@@ -46,9 +46,7 @@ export default function HeroSection({ onNavigateExternal, onSelectDiscoveryTab }
               <span className="font-semibold text-[#1A1C1E]">Rise Points</span>, unlock shareable{" "}
               <span className="font-semibold text-[#1A1C1E]">Digital Badges</span> for LinkedIn,
               and gain{" "}
-              <span className="font-semibold text-[#003B5C]">
-                official university transcript credit
-              </span>
+              <span>official university transcript credit</span>
               .
             </p>
 
