@@ -44,18 +44,6 @@ export default function SpectrumThemesGrid({ onNavigateExternal }) {
               <strong>rise.mmu.ac.uk</strong>.
             </p>
           </div>
-
-          <div className="flex items-center gap-3">
-            <a
-              href={RISE_LINKS.allCategories}
-              onClick={() => onNavigateExternal("All Categories", RISE_LINKS.allCategories)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 hover:border-[#003B5C] text-sm font-bold text-[#1A1C1E] shadow-2xs transition-colors"
-            >
-              <Compass className="w-4 h-4 text-[#00A3E0]" aria-hidden="true" />
-              <span>View All Categories</span>
-              <ArrowUpRight className="w-4 h-4 text-slate-500" />
-            </a>
-          </div>
         </div>
 
         {/* Accessible Filter Bar */}
