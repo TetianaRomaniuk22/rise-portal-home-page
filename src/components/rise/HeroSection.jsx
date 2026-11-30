@@ -27,7 +27,7 @@ style={{ minHeight: "100vh" }}
       />
 
       <div className="relative max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 xl:gap-20 items-stretch">
+     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 xl:gap-20 items-stretch lg:min-h-[calc(100svh_-_183px)]"> 
           {/* Left Column (7 cols): Immediate Value Proposition */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-7">
             <h1
@@ -103,7 +103,7 @@ style={{ minHeight: "100vh" }}
           </div>
 
           {/* Right Column (5 cols): Static Visual + Dynamic Badge Stack Card */}
-          <div className="lg:col-span-5">
+         <div className="lg:col-span-5 lg:self-center">
             <div className="relative rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden">
               {/* Campus Photography with Cinematic Naturalism */}
               <div className="relative h-64 sm:h-72 w-full bg-slate-900 overflow-hidden">
