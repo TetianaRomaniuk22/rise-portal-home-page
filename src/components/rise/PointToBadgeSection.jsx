@@ -123,11 +123,6 @@ export default function PointToBadgeSection({ onNavigateExternal }) {
           <EStripeBar />
           <div className="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#003B5C] bg-sky-100 px-3 py-1 rounded-full">
-                <Sparkles className="w-3.5 h-3.5 text-[#00A3E0]" aria-hidden="true" />
-                <span>Verified RISE Badge Criteria</span>
-              </div>
-
               <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#1A1C1E]">
                 How to Earn Bronze, Silver & Gold Digital Badges
               </h3>
