@@ -27,7 +27,7 @@ export default function SpectrumThemesGrid({ onNavigateExternal }) {
   return (
     <section
       id="themes"
-      aria-labelledby="themes-heading"
+      aria-label="Choose a Theme to Start Earning Points"
       className="pt-10 lg:pt-12 pb-20 lg:pb-28 bg-[#F8FAFC] border-b border-slate-200"
     >
       <div className="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5 space-y-12">
@@ -38,12 +38,6 @@ export default function SpectrumThemesGrid({ onNavigateExternal }) {
               <span className="w-8 h-1 bg-[#00A3E0] rounded-full" aria-hidden="true" />
               <span>The Spectrum Grid · 6 Core Themes</span>
             </div>
-            <h2
-              id="themes-heading"
-              className="font-heading font-bold text-3xl sm:text-4xl text-[#1A1C1E] tracking-tight"
-            >
-              Choose a Theme to Start Earning Points
-            </h2>
             <p className="text-lg text-slate-700">
               Every RISE activity is organised into six core themes. Pick any theme below to browse
               its self-study courses, live events, or upcoming calendar on{" "}
