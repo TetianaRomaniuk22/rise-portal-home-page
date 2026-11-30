@@ -124,7 +124,7 @@ export default function TopNav({ onOpenSearch, onNavigateExternal, activeSection
       {/* Main White Navbar */}
       <nav
         aria-label="Primary RISE Navigation"
-        className="w-full px-2 sm:px-2.5 lg:px-3 h-20 flex items-center justify-between gap-4"
+        className="w-full px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4"
       >
         {/* Left: MMU Logo + RISE Logo */}
         <a
