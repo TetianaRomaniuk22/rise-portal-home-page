@@ -298,31 +298,6 @@ export default function DiscoverySection({
           })}
         </div>
 
-        {/* Section Footer Link Buttons */}
-        <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-[#E5E7EB]">
-          <p className="text-sm text-slate-600">
-            All courses and events automatically record your Rise Points upon completion.
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={RISE_LINKS.coursesAndCertifications}
-              onClick={() =>
-                onNavigateExternal("View All Courses", RISE_LINKS.coursesAndCertifications)
-              }
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-[#E5E7EB] hover:border-[#0B1E36] text-sm font-bold text-[#1A1C1E] transition-colors"
-            >
-              <span>View All Courses (30+) →</span>
-            </a>
-
-            <a
-              href={RISE_LINKS.eventsAll}
-              onClick={() => onNavigateExternal("View Full Events Calendar", RISE_LINKS.eventsAll)}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0B1E36] hover:bg-[#003B5C] text-sm font-bold text-white transition-colors"
-            >
-              <span>View Full Events Calendar →</span>
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );
